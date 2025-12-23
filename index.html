@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elite.com</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Abhaya Libre", serif;
+      }
+      .bg-peach {
+        background-color: #f3b19e !important;
+      }
+      .bg-peach-light {
+        background-color: #fdf0ed !important;
+      }
+      .bg-peach-header {
+        background-color: rgba(243, 177, 158, 0.17) !important;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+      .footer-bg-custom {
+        background-image: url("images/FOTTER BACKGROUND.png");
+        background-size: cover;
+        background-position: center;
+        background-color: #f9f4f1;
+      }
+      .btn-hero-shop {
+        background-color: #f3b19e;
+        color: #000;
+        border: none;
+        transition: 0.3s;
+        font-weight: bold;
+      }
+      .btn-hero-shop:hover {
+        background-color: #000;
+        color: #fff;
+        transform: translateY(-3px);
+      }
+      .nav-scroller {
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+      .nav-scroller::-webkit-scrollbar {
+        display: none;
+      }
+      /* New Section Custom Styles */
+      .product-card-bg {
+        background-color: #f7f7f7;
+      }
+      .text-brown-custom {
+        color: #f3b19e;
+      }
+      .btn-circle-custom {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #f3b19e;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        transition: 0.3s;
+      }
+
+      .btn-circle-custom:hover {
+        background-color: #000000;
+        color: white;
+      }
+
+      .btn-circle-custom:hover svg {
+        fill: white !important;
+      }
+      .btn-circle-custom:hover svg path {
+        fill: white !important;
+      }
+      .badge-custom {
+        background-color: #e9ecef;
+        color: #6c757d;
+        border-radius: 20px;
+        padding: 5px 10px;
+        font-size: 11px;
+      }
+      .nav-arrow-btn {
+        width: 35px;
+        height: 35px;
+        border: 1px solid #ddd;
+        border-radius: 50%;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #888;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .nav-arrow-btn:hover {
+        background: #000000;
+        color: white;
+      }
+      /* Why Choose Us Section Styles */
+      .text-brown-custom {
+        color: #f3b19e !important;
+      }
+      /* Timeline (1-2-3) Styles */
+      .timeline-wrapper {
+        position: relative;
+        padding-left: 40px;
+        border-left: 2px solid #e9ecef;
+        margin-left: 25px;
+      }
+      .timeline-item {
+        position: relative;
+        padding-bottom: 40px;
+      }
+      .timeline-item:last-child {
+        padding-bottom: 0;
+      }
+      .timeline-number {
+        position: absolute;
+        left: -66px;
+        top: 0;
+        width: 50px;
+        height: 50px;
+        background-color: #fff;
+        border-radius: 50%;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Abhaya Libre", serif;
+        font-size: 24px;
+        color: #8d6e63;
+        font-weight: bold;
+      }
+      .overlap-grid {
+        position: relative;
+        height: 500px;
+        width: 100%;
+      }
+      .img-top-left {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 65%;
+        height: 320px;
+        object-fit: cover;
+        border-radius: 30px;
+        z-index: 1;
+      }
+      .img-bottom-right {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 65%;
+        height: 320px;
+        object-fit: cover;
+        border-radius: 30px;
+        z-index: 2;
+        border: 8px solid white;
+      }
+
+      @media (max-width: 768px) {
+        .overlap-grid {
+          height: 400px;
+          margin-top: 30px;
+        }
+        .img-top-left,
+        .img-bottom-right {
+          height: 250px;
+        }
+      }
+      /* --- Newsletter Box Styles --- */
+      .newsletter-margin-top {
+        margin-top: 100px;
+        margin-bottom: 50px;
+      }
+      .newsletter-box {
+        background-image: url("images/newsletter-1.png");
+        background-size: cover;
+        background-position: center;
+        border-radius: 60px;
+        position: relative;
+        overflow: visible;
+        z-index: 1;
+      }
+      .newsletter-input-group {
+        max-width: 450px;
+        padding: 5px;
+      }
+      .btn-newsletter-submit {
+        width: 45px;
+        height: 45px;
+        background-color: #d8bba6;
+        border: none;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+      }
+      .model-popout {
+        display: block !important;
+        position: absolute;
+        bottom: 0;
+        height: 125%;
+        width: auto;
+        object-fit: cover;
+        z-index: 100;
+        pointer-events: none;
+      }
+      @media (min-width: 992px) {
+        .content-wrapper {
+          margin-left: 88px !important;
+        }
+      }
+      @media (max-width: 991px) {
+        .newsletter-margin-top {
+          margin-top: 150px;
+        }
+        .newsletter-box {
+          text-align: center;
+          padding-bottom: 40px;
+        }
+        .model-popout {
+          height: 250px;
+          left: 50%;
+          transform: translateX(-50%);
+          top: -120px;
+          bottom: auto;
+        }
+
+        .content-wrapper {
+          margin-top: 110px;
+        }
+
+        .newsletter-input-group {
+          max-width: 280px !important;
+          padding: 3px;
+        }
+        .newsletter-input-group input {
+          font-size: 14px;
+        }
+        .btn-newsletter-submit {
+          width: 35px !important;
+          height: 35px !important;
+        }
+      }
+
+      @media (min-width: 992px) and (max-width: 1200px) {
+        .model-popout {
+          left: 0px !important;
+          height: 130% !important;
+          bottom: 0;
+        }
+
+        .content-wrapper {
+          padding-left: 30px !important;
+          margin-left: 20px;
+        }
+        .newsletter-input-group {
+          max-width: 380px !important;
+        }
+      }
+      /* --- What Our Customers Say Section Styles --- */
+      .divider-ornament {
+        width: 150px;
+        height: auto;
+        margin: 10px auto 20px;
+        display: block;
+        opacity: 0.6;
+      }
+      .testimonials-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: stretch;
+        gap: 15px;
+        overflow-x: auto;
+        padding: 20px 0;
+      }
+      /* Side Cards (Narrow) */
+      .testimonial-card-side {
+        width: 80px;
+        background: white;
+        border: 1px solid #f0f0f0;
+        border-radius: 20px;
+        padding: 20px 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        transition: 0.3s;
+        flex-shrink: 0;
+      }
+      .testimonial-card-side:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+      /* Active Main Card (Wide) */
+      .testimonial-card-main {
+        width: 400px;
+        background: white;
+        border: 1px solid #f0f0f0;
+        border-radius: 20px;
+        padding: 40px 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        position: relative;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        flex-shrink: 0;
+      }
+      /* Profile Images */
+      .profile-img-side {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 20px;
+      }
+      .profile-img-main {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 20px;
+        border: 3px solid #fdf0ed;
+      }
+      /* Vertical Text for Side Cards */
+      .vertical-name {
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+        transform: rotate(180deg);
+        font-family: "Inter", sans-serif;
+        font-weight: 500;
+        color: #333;
+        letter-spacing: 1px;
+        white-space: nowrap;
+        margin: auto 0;
+      }
+      /* Buttons */
+      .btn-arrow-dark {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background-color: #3e2723;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        margin-top: 20px;
+      }
+      .btn-arrow-light {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background-color: #d7ccc8;
+        color: #3e2723;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        transition: 0.3s;
+      }
+      .btn-arrow-light:hover {
+        background-color: #8d6e63;
+        color: white;
+      }
+      /* Mobile Responsive Fix */
+      @media (max-width: 991px) {
+        .testimonial-card-side {
+          display: none;
+        }
+        .testimonial-card-main {
+          width: 100%;
+        }
+      }
+      /* --- Beauty Journal Section Styles --- */
+      .journal-section-bg {
+        background-color: #f3f4f6;
+        border-radius: 40px;
+        padding: 50px 30px;
+        position: relative;
+        overflow: hidden;
+      }
+      .journal-decor {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 180px;
+        height: auto;
+        opacity: 0.6;
+        pointer-events: none;
+        z-index: 0;
+      }
+      /* Header Decoration */
+      .journal-header-line {
+        flex-grow: 1;
+        height: 1px;
+        background-color: #d1d5db;
+        margin: 0 20px;
+      }
+      /* Navigation Buttons */
+      .btn-nav-journal {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid #d1d5db;
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6b7280;
+        transition: 0.3s;
+      }
+      .btn-nav-journal:hover {
+        background-color: #8d6e63;
+        color: white;
+        border-color: #8d6e63;
+      }
+      .journal-card {
+        position: relative;
+        border-radius: 25px;
+        overflow: hidden;
+        height: 350px;
+        transition: transform 0.3s ease;
+      }
+      .journal-card:hover {
+        transform: translateY(-5px);
+      }
+      .journal-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .journal-overlay {
+        position: absolute;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        background-color: white;
+        padding: 15px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      }
+      .journal-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: #333;
+        margin: 0;
+        line-height: 1.4;
+      }
+      .journal-decor {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        opacity: 0.4;
+        width: 100px;
+      }
+      /* --- Service Features Section (Image Version) --- */
+      .feature-icon-wrapper {
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-right: 12px;
+      }
+      .feature-icon-img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .feature-title {
+        font-family: "Inter", sans-serif;
+        font-weight: 700;
+        color: #3e2723;
+        margin-bottom: 2px;
+        font-size: 14px;
+      }
+      .feature-desc {
+        font-size: 11px;
+        color: #6b7280;
+        margin: 0;
+        line-height: 1.2;
+      }
+      @media (min-width: 992px) {
+        .feature-icon-wrapper {
+          width: 60px;
+          height: 60px;
+          margin-right: 15px;
+        }
+        .feature-title {
+          font-size: 16px;
+        }
+        .feature-desc {
+          font-size: 13px;
+        }
+
+        .feature-item-border {
+          border-right: 1px solid #e5e7eb;
+        }
+        .col-lg-3:last-child .feature-item-border {
+          border-right: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="container-fluid py-2 bg-peach text-dark">
+      <div
+        class="container d-flex flex-column flex-md-row justify-content-between align-items-center small fw-bold"
+      >
+        <span>Pay Day Sale Is Live!</span>
+        <span class="d-none d-md-block"
+          >FREE SHIPPING ONLINE PAYMENT ORDER OVER 500 INR IN INDIA</span
+        >
+        <span>100% ORIGINAL PRODUCT</span>
+      </div>
+    </section>
+
+    <header class="py-3 bg-white border-bottom sticky-top">
+      <div class="container px-2">
+        <div class="row align-items-center g-2">
+          <div class="col-md-4 order-3 order-md-1">
+            <div
+              class="input-group overflow-hidden d-flex align-items-center"
+              style="
+                border: 1px solid #f3b19e;
+                border-radius: 30px;
+                height: 46px;
+                padding: 0;
+                background: white;
+              "
+            >
+              <input
+                type="text"
+                class="form-control border-0 ps-4 shadow-none"
+                placeholder="Search on Elite..."
+                style="
+                  font-size: 14px;
+                  background: transparent;
+                  height: 100%;
+                  flex-grow: 1;
+                "
+              />
+              <button
+                class="btn border-0 d-flex align-items-center justify-content-center"
+                style="
+                  background-color: #f3b19e;
+                  border-radius: 366px;
+                  width: 106px;
+                  height: 100%;
+                  flex-shrink: 0;
+                  margin: 0;
+                "
+              >
+                <img src="images/search.png" width="18" alt="Search" />
+              </button>
+            </div>
+          </div>
+
+          <div class="col-md-4 text-center order-1 order-md-2">
+            <a href="index.html">
+              <img
+                src="images/logo.png"
+                alt="Elite Logo"
+                style="width: 120px"
+                class="mx-auto"
+              />
+            </a>
+          </div>
+          <div
+            class="col-md-4 order-2 order-md-3 d-flex justify-content-center justify-content-md-end align-items-center gap-2 gap-md-4 fw-bold"
+          >
+            <div
+              class="d-flex align-items-center"
+              style="cursor: pointer; font-size: 12px"
+            >
+              <img
+                src="images/ENGLISH.png"
+                alt="English"
+                width="35"
+                class="me-1"
+              />
+              <span>EN</span>
+            </div>
+
+            <div
+              class="d-flex align-items-center"
+              style="cursor: pointer; font-size: 12px"
+            >
+              <img src="images/LOGIN.png" alt="Login" width="18" class="me-1" />
+              <span class="text-uppercase text-nowrap">Sign In</span>
+            </div>
+
+            <div
+              class="d-flex align-items-center"
+              style="cursor: pointer; font-size: 12px"
+            >
+              <img src="images/CART.png" alt="Cart" width="25" class="me-1" />
+              <span class="text-uppercase text-nowrap">My Cart</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <nav class="bg-peach-header py-2 border-bottom">
+      <div class="container nav-scroller">
+        <div class="d-flex justify-content-md-center gap-4">
+          <a href="#" class="nav-link p-0 text-dark small fw-medium">Makeup</a>
+          <a href="#" class="nav-link p-0 text-dark small fw-medium">Skin</a>
+          <a href="#" class="nav-link p-0 text-dark small fw-medium">Hair</a>
+          <a href="#" class="nav-link p-0 text-dark small fw-medium"
+            >Appliances</a
+          >
+          <a href="#" class="nav-link p-0 text-dark small fw-medium"
+            >Personal Care</a
+          >
+          <a href="#" class="nav-link p-0 text-dark small fw-medium">Men</a>
+          <a href="#" class="nav-link p-0 text-dark small fw-medium"
+            >Perfumes</a
+          >
+        </div>
+      </div>
+    </nav>
+    <section class="bg-peach-light py-5">
+      <div class="container">
+        <div class="row align-items-center flex-column-reverse flex-md-row">
+          <div class="col-md-6 text-center text-md-start">
+            <h1 class="display-3 fw-bold mb-3">
+              Reveal The<br />Beauty of Skin
+            </h1>
+            <p class="fs-5 mb-4 text-muted">
+              Made using non-toxic ingredients, our products are designed for
+              everyone.
+            </p>
+            <p class="h4 fw-bold mb-4">Starting at 150 INR</p>
+            <button class="btn btn-hero-shop px-5 py-3 rounded-2 shadow-sm">
+              Shop Now
+            </button>
+          </div>
+          <div class="col-md-6">
+            <img src="images/model banner.png" class="img-fluid" />
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-5">
+      <div class="container">
+        <h2 class="display-4 text-center mb-5">Shop By Category</h2>
+        <div class="row g-4">
+          <div class="col-12 col-md-4">
+            <div
+              class="card border-0 rounded-4 overflow-hidden shadow-sm h-100 position-relative"
+            >
+              <img
+                src="images/category images1.png"
+                class="card-img h-100"
+                style="object-fit: cover"
+              />
+              <div
+                class="card-img-overlay d-flex flex-column justify-content-between p-4"
+              >
+                <div>
+                  <h3>Love In Fragrance</h3>
+                  <p>Natural beauty</p>
+                </div>
+                <a href="#" class="text-dark fw-bold text-decoration-none"
+                  >Shop Now →</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div
+              class="card border-0 rounded-4 overflow-hidden shadow-sm h-100 position-relative"
+            >
+              <img
+                src="images/category images 2.png"
+                class="card-img h-100"
+                style="object-fit: cover"
+              />
+              <div
+                class="card-img-overlay d-flex flex-column justify-content-between p-4"
+              >
+                <div>
+                  <h3>Natural In Beauty</h3>
+                  <p>Natural beauty</p>
+                </div>
+                <a href="#" class="text-dark fw-bold text-decoration-none"
+                  >Shop Now →</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div
+              class="card border-0 rounded-4 overflow-hidden shadow-sm h-100 position-relative text-dark"
+            >
+              <img
+                src="images/category images 3.png"
+                class="card-img h-100"
+                style="object-fit: cover"
+              />
+              <div
+                class="card-img-overlay d-flex flex-column justify-content-between p-4"
+              >
+                <div>
+                  <h3>Best Personal Care</h3>
+                  <p>Natural beauty</p>
+                </div>
+                <a href="#" class="text-dark fw-bold text-decoration-none"
+                  >Shop Now →</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-5">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="h1 fw-bold">Best Selling</h2>
+          <a href="#" class="text-dark fw-bold text-decoration-none"
+            >View All</a
+          >
+        </div>
+        <div class="row row-cols-2 row-cols-md-5 g-3">
+          <div class="col">
+            <div class="card h-100 border p-2 shadow-sm text-center">
+              <div class="border rounded-3 py-3 bg-white mb-2">
+                <img
+                  src="images/BEST SELING 1.png"
+                  style="height: 120px; object-fit: contain"
+                  class="mx-auto"
+                /><span
+                  class="badge bg-white text-dark border position-absolute top-0 start-0 m-2"
+                  >BESTSELLER</span
+                >
+              </div>
+              <h6 class="small fw-bold">Maybelline New York</h6>
+              <p class="fw-bold mb-2">₹623</p>
+              <button class="btn btn-outline-dark btn-sm w-100">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border p-2 shadow-sm text-center">
+              <div class="border rounded-3 py-3 bg-white mb-2">
+                <img
+                  src="images/BEST SELING 2.png"
+                  style="height: 120px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="small fw-bold">Dove Body Wash</h6>
+              <p class="fw-bold mb-2">₹509</p>
+              <button class="btn btn-outline-dark btn-sm w-100">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border p-2 shadow-sm text-center">
+              <div class="border rounded-3 py-3 bg-white mb-2">
+                <img
+                  src="images/BEST SELING 3.png"
+                  style="height: 120px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="small fw-bold">Clinique Lipstick</h6>
+              <p class="fw-bold mb-2">₹2300</p>
+              <button class="btn btn-outline-dark btn-sm w-100">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border p-2 shadow-sm text-center">
+              <div class="border rounded-3 py-3 bg-white mb-2">
+                <img
+                  src="images/BEST SELING 4.png"
+                  style="height: 120px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="small fw-bold">Be Bodywise Roll</h6>
+              <p class="fw-bold mb-2">₹329</p>
+              <button class="btn btn-outline-dark btn-sm w-100">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border p-2 shadow-sm text-center">
+              <div class="border rounded-3 py-3 bg-white mb-2">
+                <img
+                  src="images/BEST SELING 5.png"
+                  style="height: 120px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="small fw-bold">Redken Leave-in</h6>
+              <p class="fw-bold mb-2">₹2000</p>
+              <button class="btn btn-outline-dark btn-sm w-100">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-5">
+      <div
+        class="container position-relative rounded-3 overflow-hidden shadow-sm p-0"
+      >
+        <img src="images/PROMO BACKGROUND.png" class="w-100" />
+        <div
+          class="position-absolute top-50 start-0 translate-middle-y ps-4 ps-md-5"
+          style="max-width: 50%"
+        >
+          <h2 class="display-5 fw-bold mb-2">You May Also Like</h2>
+          <p class="d-none d-md-block text-muted small">
+            Natural and organic is the future of skincare.
+          </p>
+          <button class="btn btn-dark mt-2">Shop Now</button>
+        </div>
+      </div>
+    </section>
+    <section class="py-5">
+      <div class="container">
+        <div
+          class="product-card-bg p-4 p-md-5 rounded-5 position-relative overflow-hidden"
+        >
+          <div
+            class="position-absolute top-0 end-0 p-1 opacity-50 d-none d-md-block"
+          >
+            <img
+              src="images/Our Products flower.png"
+              width="100"
+              alt=""
+              onerror="this.style.display='none'"
+            />
+          </div>
+          <div
+            class="row align-items-end mb-5 position-relative"
+            style="z-index: 2"
+          >
+            <div class="col-md-5">
+              <h2
+                class="display-5 fw-bold mb-1"
+                style="font-family: 'Abhaya Libre', serif"
+              >
+                Our <span class="text-brown-custom">Products</span>
+              </h2>
+              <p class="text-muted mb-0">Our Favourites for You</p>
+            </div>
+
+            <div
+              class="col-md-7 d-flex align-items-center justify-content-end mt-3 mt-md-0"
+            >
+              <hr
+                class="flex-grow-1 mx-3 d-none d-md-block"
+                style="color: #dacbc1"
+              />
+              <div class="d-flex gap-2">
+                <button class="nav-arrow-btn shadow-sm">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    class="bi bi-chevron-left"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"
+                    />
+                  </svg>
+                </button>
+                <button class="nav-arrow-btn shadow-sm">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    class="bi bi-chevron-right"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+            <div class="col">
+              <div
+                class="card h-100 border-0 rounded-4 p-3 shadow-sm position-relative"
+              >
+                <div
+                  class="d-flex justify-content-between align-items-start z-1"
+                >
+                  <span class="badge-custom">200 ml</span>
+                  <a href="#" class="text-dark"
+                    ><svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="18"
+                      height="18"
+                      fill="currentColor"
+                      class="bi bi-heart"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"
+                      />
+                    </svg>
+                  </a>
+                </div>
+                <div class="text-center my-3">
+                  <img
+                    src="images/Our Products 1.png"
+                    style="height: 160px; object-fit: contain"
+                    alt="Product"
+                  />
+                </div>
+                <div
+                  class="d-flex justify-content-between align-items-end mt-auto"
+                >
+                  <div>
+                    <h6 class="fw-bold mb-1 small text-uppercase">
+                      Yaz Hair Shampoo
+                    </h6>
+                    <p class="text-muted small mb-0 fw-bold">169.00 ₹.</p>
+                  </div>
+                  <button class="btn-circle-custom shadow-sm">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="18"
+                      height="18"
+                      fill="#333"
+                      class="bi bi-bag"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        d="M8 1a2.54 2.54 0 0 1 2.54 2.54v1.69h1.7a1.7 1.7 0 0 1 1.7 1.7v7.6a1.7 1.7 0 0 1-1.7 1.7H3.76a1.7 1.7 0 0 1-1.7-1.7v-7.6a1.7 1.7 0 0 1 1.7-1.7h1.7V3.54A2.54 2.54 0 0 1 8 1zm0 1.27a1.27 1.27 0 0 0-1.27 1.27v1.69h2.54V3.54a1.27 1.27 0 0 0-1.27-1.27zm-4.24 4.23a.42.42 0 0 0-.42.42v7.6c0 .24.19.43.42.43h8.48c.23 0 .42-.19.42-.43v-7.6a.42.42 0 0 0-.42-.42H3.76z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div
+                class="card h-100 border-0 rounded-4 p-3 shadow-sm position-relative"
+              >
+                <div
+                  class="d-flex justify-content-between align-items-start z-1"
+                >
+                  <span class="badge-custom">200 ml</span>
+                  <a href="#" class="text-dark"
+                    ><svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="18"
+                      height="18"
+                      fill="currentColor"
+                      class="bi bi-heart"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"
+                      />
+                    </svg>
+                  </a>
+                </div>
+                <div class="text-center my-3">
+                  <img
+                    src="images/Our Products 2.png"
+                    style="height: 160px; object-fit: contain"
+                    alt="Product"
+                  />
+                </div>
+                <div
+                  class="d-flex justify-content-between align-items-end mt-auto"
+                >
+                  <div>
+                    <h6 class="fw-bold mb-1 small text-uppercase">
+                      Yaz Face Mask
+                    </h6>
+                    <p class="text-muted small mb-0 fw-bold">169.00 ₹.</p>
+                  </div>
+                  <button class="btn-circle-custom shadow-sm">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="18"
+                      height="18"
+                      fill="#333"
+                      class="bi bi-bag"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        d="M8 1a2.54 2.54 0 0 1 2.54 2.54v1.69h1.7a1.7 1.7 0 0 1 1.7 1.7v7.6a1.7 1.7 0 0 1-1.7 1.7H3.76a1.7 1.7 0 0 1-1.7-1.7v-7.6a1.7 1.7 0 0 1 1.7-1.7h1.7V3.54A2.54 2.54 0 0 1 8 1zm0 1.27a1.27 1.27 0 0 0-1.27 1.27v1.69h2.54V3.54a1.27 1.27 0 0 0-1.27-1.27zm-4.24 4.23a.42.42 0 0 0-.42.42v7.6c0 .24.19.43.42.43h8.48c.23 0 .42-.19.42-.43v-7.6a.42.42 0 0 0-.42-.42H3.76z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div
+                class="card h-100 border-0 rounded-4 p-3 shadow-sm position-relative"
+              >
+                <div
+                  class="d-flex justify-content-between align-items-start z-1"
+                >
+                  <span class="badge-custom">100 ml</span>
+                  <a href="#" class="text-dark"
+                    ><svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="18"
+                      height="18"
+                      fill="currentColor"
+                      class="bi bi-heart"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"
+                      />
+                    </svg>
+                  </a>
+                </div>
+                <div class="text-center my-3">
+                  <img
+                    src="images/Our Products 3.png"
+                    style="height: 160px; object-fit: contain"
+                    alt="Product"
+                  />
+                </div>
+                <div
+                  class="d-flex justify-content-between align-items-end mt-auto"
+                >
+                  <div>
+                    <h6 class="fw-bold mb-1 small text-uppercase">
+                      Yaz Face Cream
+                    </h6>
+                    <p class="text-muted small mb-0 fw-bold">169.00 ₹.</p>
+                  </div>
+                  <button class="btn-circle-custom shadow-sm">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="18"
+                      height="18"
+                      fill="#333"
+                      class="bi bi-bag"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        d="M8 1a2.54 2.54 0 0 1 2.54 2.54v1.69h1.7a1.7 1.7 0 0 1 1.7 1.7v7.6a1.7 1.7 0 0 1-1.7 1.7H3.76a1.7 1.7 0 0 1-1.7-1.7v-7.6a1.7 1.7 0 0 1 1.7-1.7h1.7V3.54A2.54 2.54 0 0 1 8 1zm0 1.27a1.27 1.27 0 0 0-1.27 1.27v1.69h2.54V3.54a1.27 1.27 0 0 0-1.27-1.27zm-4.24 4.23a.42.42 0 0 0-.42.42v7.6c0 .24.19.43.42.43h8.48c.23 0 .42-.19.42-.43v-7.6a.42.42 0 0 0-.42-.42H3.76z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div
+                class="card h-100 border-0 rounded-4 p-3 shadow-sm position-relative"
+              >
+                <div
+                  class="d-flex justify-content-between align-items-start z-1"
+                >
+                  <span class="badge-custom">20 ml</span>
+                  <a href="#" class="text-dark"
+                    ><svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="18"
+                      height="18"
+                      fill="currentColor"
+                      class="bi bi-heart"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"
+                      />
+                    </svg>
+                  </a>
+                </div>
+                <div class="text-center my-3">
+                  <img
+                    src="images/Our Products 4.png"
+                    style="height: 160px; object-fit: contain"
+                    alt="Product"
+                  />
+                </div>
+                <div
+                  class="d-flex justify-content-between align-items-end mt-auto"
+                >
+                  <div>
+                    <h6 class="fw-bold mb-1 small text-uppercase">
+                      Yaz Eye Cream
+                    </h6>
+                    <p class="text-muted small mb-0 fw-bold">169.00 ₹.</p>
+                  </div>
+                  <button class="btn-circle-custom shadow-sm">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="18"
+                      height="18"
+                      fill="#333"
+                      class="bi bi-bag"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        d="M8 1a2.54 2.54 0 0 1 2.54 2.54v1.69h1.7a1.7 1.7 0 0 1 1.7 1.7v7.6a1.7 1.7 0 0 1-1.7 1.7H3.76a1.7 1.7 0 0 1-1.7-1.7v-7.6a1.7 1.7 0 0 1 1.7-1.7h1.7V3.54A2.54 2.54 0 0 1 8 1zm0 1.27a1.27 1.27 0 0 0-1.27 1.27v1.69h2.54V3.54a1.27 1.27 0 0 0-1.27-1.27zm-4.24 4.23a.42.42 0 0 0-.42.42v7.6c0 .24.19.43.42.43h8.48c.23 0 .42-.19.42-.43v-7.6a.42.42 0 0 0-.42-.42H3.76z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-5">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="h1 fw-bold">Trending</h2>
+          <a href="#" class="text-dark fw-bold text-decoration-none"
+            >View All</a
+          >
+        </div>
+        <div class="row row-cols-2 row-cols-md-5 g-3">
+          <div class="col">
+            <div
+              class="border p-1 rounded-3"
+              style="border-color: #f3b19e !important"
+            >
+              <img src="images/prinium1.png" class="rounded-3" />
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="border p-1 rounded-3"
+              style="border-color: #f3b19e !important"
+            >
+              <img src="images/prinium2.png" class="rounded-3" />
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="border p-1 rounded-3"
+              style="border-color: #f3b19e !important"
+            >
+              <img src="images/prinium3.png" class="rounded-3" />
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="border p-1 rounded-3"
+              style="border-color: #f3b19e !important"
+            >
+              <img src="images/prinium4.png" class="rounded-3" />
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="border p-1 rounded-3"
+              style="border-color: #f3b19e !important"
+            >
+              <img src="images/prinium5.png" class="rounded-3" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-5">
+      <div class="container">
+        <h2 class="display-6 fw-bold text-center mb-5">
+          Biggest offers on top brands ♡
+        </h2>
+        <div class="row row-cols-2 row-cols-md-5 g-4">
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 1.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">UPTO 50% OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 2.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">UPTO 50% OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 3.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">UPTO 50% OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 4.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">UPTO 50% OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 5.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">UPTO 50% OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 6.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">UPTO 60% OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 7.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">UPTO 50% OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 8.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">UPTO 10% OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 9.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">FLAT 25% OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 10.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">BUY 2, GET EXTRA 5%OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 11.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">MINIMUM 15% OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 12.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">UPTO 25% OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 13.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">MINIMUM 15% OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 14.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">UPTO 85% OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 15.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">BUY 2, GET EXTRA 5%OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 16.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">MINIMUM 15% OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 17.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">BUY 2, GET EXTRA 5%OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 18.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">UPTO 25% OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 19.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">UPTO 85% OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 20.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">MINIMUM 15% OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 21.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">UPTO 25% OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 22.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">MINIMUM 15% OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 23.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">MINIMUM 15% OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 24.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">BUY 2, GET EXTRA 5%OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 border-0 text-center p-2"
+              style="background: #f3b19e"
+            >
+              <div class="bg-white p-2 mb-2 shadow-sm">
+                <img
+                  src="images/TRENDING IMAGES 25.png"
+                  style="height: 100px; object-fit: contain"
+                  class="mx-auto"
+                />
+              </div>
+              <h6 class="fw-bold small">UPTO 85% OFF</h6>
+              <a href="#" class="text-dark small text-decoration-none"
+                >Shop Now →</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-5 bg-white overflow-hidden">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-5 mb-lg-0">
+            <h2
+              class="display-4 fw-bold mb-2"
+              style="font-family: 'Abhaya Libre', serif"
+            >
+              Why Choose <span class="text-brown-custom">EliteShop</span>
+            </h2>
+            <p class="fs-5 mb-5 text-muted">Discover what makes us different</p>
+
+            <div class="timeline-wrapper">
+              <div class="timeline-item">
+                <div class="timeline-number">1</div>
+                <h4 class="fw-bold mb-2 fs-5">Premium Natural Ingredients</h4>
+                <p class="text-muted small">
+                  We carefully select the finest herbal and natural ingredients
+                  inspired by ancient remedies for safe, effective care.
+                </p>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-number">2</div>
+                <h4 class="fw-bold mb-2 fs-5">Vegan & Cruelty-Free</h4>
+                <p class="text-muted small">
+                  All our products are 100% vegan and cruelty-free, kind to your
+                  skin, animals, and the planet.
+                </p>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-number">3</div>
+                <h4 class="fw-bold mb-2 fs-5">Passion-Driven Creativity</h4>
+                <p class="text-muted small">
+                  Our young and energetic team pours love, creativity, and
+                  attention into every product and customer experience.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="overlap-grid">
+              <img
+                src="images/WHY CHOOSE 1.png"
+                class="img-top-left shadow-sm"
+                alt="Model 1"
+              />
+              <img
+                src="images/WHY CHOOSE 2.png"
+                class="img-bottom-right shadow-sm"
+                alt="Model 2"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="newsletter-margin-top">
+      <div class="container">
+        <div class="newsletter-box shadow position-relative">
+          <div class="row" style="min-height: 380px">
+            <div class="col-lg-5 col-12">
+              <img
+                src="images/newsletter-2.png"
+                alt="Skincare Model"
+                class="model-popout"
+              />
+            </div>
+            <div
+              class="col-lg-7 col-12 py-5 text-white d-flex align-items-center justify-content-center justify-content-lg-start"
+            >
+              <div
+                class="content-wrapper ps-lg-5 ms-lg-5 w-100"
+                style="position: relative; z-index: 2"
+              >
+                <h3
+                  class="fw-normal mb-0"
+                  style="font-family: 'Abhaya Libre', serif; font-size: 32px"
+                >
+                  Join The
+                </h3>
+                <h2
+                  class="display-4 fw-bold mb-4"
+                  style="font-family: 'Abhaya Libre', serif"
+                >
+                  Newsletter!
+                </h2>
+
+                <form action="#">
+                  <div
+                    class="newsletter-input-group d-flex align-items-center bg-white rounded-pill mx-auto mx-lg-0"
+                  >
+                    <input
+                      type="email"
+                      class="form-control border-0 bg-transparent shadow-none ps-3 ps-lg-4"
+                      placeholder="Your E-Mail Address"
+                    />
+                    <button
+                      type="button"
+                      class="btn-newsletter-submit flex-shrink-0"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="white"
+                        class="bi bi-chevron-right"
+                        viewBox="0 0 16 16"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-5 bg-white">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2
+            class="display-5 fw-bold"
+            style="font-family: 'Abhaya Libre', serif"
+          >
+            What Our <span class="text-brown-custom">Customers Say</span>
+          </h2>
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Arrow_east.svg/1200px-Arrow_east.svg.png"
+            class="divider-ornament"
+            style="height: 10px; width: auto; opacity: 0.3"
+            alt="decoration"
+          />
+          <p class="text-muted">Real stories from our happy customers.</p>
+        </div>
+
+        <div class="testimonials-wrapper">
+          <div class="testimonial-card-side shadow-sm">
+            <img
+              src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80"
+              class="profile-img-side"
+              alt="Sara D."
+            />
+            <span class="vertical-name">Sara D.</span>
+            <button class="btn-arrow-dark">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                class="bi bi-chevron-right"
+                viewBox="0 0 16 16"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="testimonial-card-side shadow-sm">
+            <img
+              src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=100&q=80"
+              class="profile-img-side"
+              alt="Aylin R."
+            />
+            <span class="vertical-name">Aylin R.</span>
+            <button class="btn-arrow-dark">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                class="bi bi-chevron-right"
+                viewBox="0 0 16 16"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="testimonial-card-main">
+            <img
+              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80"
+              class="profile-img-main"
+              alt="Emily S."
+            />
+            <h4 class="fw-bold mb-1" style="color: #8d6e63">Nina P.</h4>
+            <div class="mb-4">
+              <span class="text-warning">★★★★★</span>
+            </div>
+
+            <p class="text-muted small mb-4 lh-lg fst-italic">
+              "Yaz Skincare products completely transformed my skin. The Persian
+              Herbs Face Oil is my absolute favorite - it feels luxurious and
+              makes my skin glow naturally!"
+            </p>
+            <div
+              class="w-100 mt-auto d-flex justify-content-between align-items-center border-top pt-3"
+            >
+              <div class="d-flex align-items-center text-muted small fw-bold">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  fill="currentColor"
+                  class="bi bi-clock me-1"
+                  viewBox="0 0 16 16"
+                >
+                  <path
+                    d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"
+                  />
+                  <path
+                    d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"
+                  />
+                </svg>
+                2 days ago
+              </div>
+              <button class="btn-arrow-light shadow-sm">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  fill="currentColor"
+                  class="bi bi-chevron-right"
+                  viewBox="0 0 16 16"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="testimonial-card-side shadow-sm">
+            <img
+              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
+              class="profile-img-side"
+              alt="Rose M."
+            />
+            <span class="vertical-name">Rose M.</span>
+            <button class="btn-arrow-dark">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                class="bi bi-chevron-right"
+                viewBox="0 0 16 16"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="testimonial-card-side shadow-sm">
+            <img
+              src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=100&q=80"
+              class="profile-img-side"
+              alt="Emily S."
+            />
+            <span class="vertical-name">Emily S.</span>
+            <button class="btn-arrow-dark">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                class="bi bi-chevron-right"
+                viewBox="0 0 16 16"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-5">
+      <div class="container">
+        <div class="journal-section-bg">
+          <div class="mb-5">
+            <h2
+              class="display-5 fw-bold mb-2"
+              style="font-family: 'Abhaya Libre', serif"
+            >
+              From Our <span class="text-brown-custom">Beauty Journal</span>
+            </h2>
+
+            <div
+              class="d-flex align-items-center justify-content-between flex-wrap"
+            >
+              <p class="text-muted mb-0">
+                Discover skincare tips, haircare secrets
+              </p>
+
+              <div
+                class="d-flex align-items-center flex-grow-1 ms-3 justify-content-end"
+              >
+                <div class="journal-header-line d-none d-md-block"></div>
+                <div class="d-flex gap-2">
+                  <button class="btn-nav-journal">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      fill="currentColor"
+                      class="bi bi-chevron-left"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"
+                      />
+                    </svg>
+                  </button>
+                  <button class="btn-nav-journal">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      fill="currentColor"
+                      class="bi bi-chevron-right"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+            <div class="col">
+              <div class="journal-card">
+                <img
+                  src="images/buauty 1.png"
+                  class="journal-img"
+                  alt="Skincare"
+                />
+                <div class="journal-overlay">
+                  <p class="journal-title">
+                    5 Benefits of Persian Herbal Skincare You Didn't Know
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="journal-card">
+                <img
+                  src="images/buauty 2.png"
+                  class="journal-img"
+                  alt="Haircare"
+                />
+                <div class="journal-overlay">
+                  <p class="journal-title">
+                    How to Choose the Perfect Natural Haircare Routine?
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="journal-card">
+                <img
+                  src="images/buauty 3.png"
+                  class="journal-img"
+                  alt="Vitamin C"
+                />
+                <div class="journal-overlay">
+                  <p class="journal-title">
+                    The Secret Power of Vitamin C In Skincare
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="journal-card">
+                <img
+                  src="images/buauty 4.png"
+                  class="journal-img"
+                  alt="Layering"
+                />
+                <div class="journal-overlay">
+                  <p class="journal-title">
+                    The Art of Layering Skincare Products Correctly
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-4 py-lg-5 bg-white">
+      <div class="container">
+        <div class="row g-3">
+          <div class="col-6 col-lg-3 feature-item-border">
+            <div class="d-flex align-items-center p-2 p-lg-3 h-100">
+              <div class="feature-icon-wrapper">
+                <img
+                  src="images/premium-badge 1.png"
+                  class="feature-icon-img"
+                  alt="Quality"
+                />
+              </div>
+              <div>
+                <h6 class="feature-title">Premium Quality</h6>
+                <p class="feature-desc d-none d-sm-block">
+                  Top-quality products
+                </p>
+                <p class="feature-desc d-block d-sm-none">Top Quality</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-3 feature-item-border">
+            <div class="d-flex align-items-center p-2 p-lg-3 h-100">
+              <div class="feature-icon-wrapper">
+                <img
+                  src="images/discount 1.png"
+                  class="feature-icon-img"
+                  alt="Discount"
+                />
+              </div>
+              <div>
+                <h6 class="feature-title">Special Discounts</h6>
+                <p class="feature-desc d-none d-sm-block">Exclusive offers</p>
+                <p class="feature-desc d-block d-sm-none">Seasonal Offers</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-3 feature-item-border">
+            <div class="d-flex align-items-center p-2 p-lg-3 h-100">
+              <div class="feature-icon-wrapper">
+                <img
+                  src="images/fast 1.png"
+                  class="feature-icon-img"
+                  alt="Delivery"
+                />
+              </div>
+              <div>
+                <h6 class="feature-title">Fast Delivery</h6>
+                <p class="feature-desc d-none d-sm-block">Quick Shipping</p>
+                <p class="feature-desc d-block d-sm-none">Fast Shipping</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="d-flex align-items-center p-2 p-lg-3 h-100">
+              <div class="feature-icon-wrapper">
+                <img
+                  src="images/headphone.png"
+                  class="feature-icon-img"
+                  alt="Support"
+                />
+              </div>
+              <div>
+                <h6 class="feature-title">24/7 Support</h6>
+                <p class="feature-desc d-none d-sm-block">Always to help</p>
+                <p class="feature-desc d-block d-sm-none">Online Support</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="container-fluid px-0 mt-5">
+      <img
+        src="images/FOTTER IMAGES.png"
+        class="w-100 d-block"
+        alt="Footer Banner"
+      />
+    </section>
+    <footer class="footer-bg-custom py-5 mt-5">
+      <div class="container">
+        <img
+          src="images/logo.png"
+          width="160"
+          class="mb-4 d-block mx-auto mx-md-0"
+        />
+        <div class="mb-5">
+          <img src="images/FOOTER DESCRIPCATION.png" class="img-fluid" />
+        </div>
+        <hr class="w-100 border-dark opacity-25" />
+        <p class="text-center small text-muted mb-0">
+          © 2025 Elite Pvt Ltd. All rights reserved
+        </p>
+      </div>
+    </footer>
+    <script
+      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"
+      integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"
+      integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
